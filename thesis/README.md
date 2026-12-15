@@ -39,12 +39,30 @@ I compared the AI-derived sentiment slopes with slopes computed from IEMOCAP's h
 
 **Conclusion:** AI has real potential to predict interaction quality from short samples of conversation.
 
+### AI-predicted vs. human-coded slopes
+
+**Full pipeline** (R² = .58, r = .76). The fitted line's slope of 0.33 shows that AI slopes run about one-third the size of the true ones.
+
+![Full pipeline: predicted vs. ground-truth slope](figures/fig4_full_pipeline_vs_groundtruth.png)
+
+**Text-only pipeline using human transcripts** (R² = .72, r = .85). Transcription errors removed, the fit tightens and the slope rises to 0.44.
+
+![Text pipeline: predicted vs. ground-truth slope](figures/fig5_text_pipeline_vs_groundtruth.png)
+
+### One conversation, up close
+
+A conflict conversation (IEMOCAP `Ses01F_impro01`). The human-coded sentiment of both speakers (solid green lines) falls steeply as the argument escalates. The AI's predictions (dashed lines) stay near zero or drift positive, missing the conflict almost entirely. This is the neutral-label bias in action.
+
+![Time series for one conflict conversation](figures/fig6_timeseries_impro01_full.png)
+
+More figures in [`/figures`](figures): female vs. male speaker slopes across all 151 conversations, and time-series plots for a second conversation under both pipelines.
+
 ## Error analysis
 
 Strong correlations can hide systematic error, so I examined where the model went wrong:
 
 - **Confusion matrices** showed the model labeled about half of positive and negative utterances as **neutral**.
-- This flattened the AI-derived slopes to roughly **one-third** of their true size. The model ranked couples correctly but understated how positive or negative they were.
+- This flattened the AI-derived slopes to roughly **one-third** of their true size. The model largely ranked conversations correctly but understated how positive or negative they were, and it shifted the most negative conversations toward neutral or positive.
 - I proposed a **calibration correction** for this bias and traced the remaining errors to **transcription quality** and the model's **lack of conversational context**, since it judges each utterance on its own.
 
 ## Proposed next steps
