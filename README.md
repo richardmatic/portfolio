@@ -16,7 +16,7 @@
 ## Projects
 
 ### 1. Affective Computing to Predict Interaction Quality from Conversations
-*Master's thesis, Florida Atlantic University, 2022* · [Read the thesis (PDF)](https://digitalcommons.fau.edu/cgi/viewcontent.cgi?article=1872&context=etd_general)
+*Master's thesis, Florida Atlantic University, 2022* · [Full write-up with figures](thesis/) · [Read the thesis (PDF)](thesis/Matic_Richard_202208_MS.pdf)
 
 **Question:** Can an AI pipeline automate the slow, expert-coded analysis behind John Gottman's well-known model of relationship stability?
 
@@ -79,8 +79,4 @@ Adapted ChatGPT / GPT-4 to deliver couples-therapy guidance, using my clinical t
 
 ## Repository contents
 
-```
-/thesis          Master's thesis PDF, pipeline code and a one-page summary
-/dissertation    Study design, dramatis-persona prompts and sample outputs
-/chatbot         Couples-therapy chatbot and virtual-human materials
-```
+- [`/thesis`](thesis/): master's thesis PDF, project summary and result figures
